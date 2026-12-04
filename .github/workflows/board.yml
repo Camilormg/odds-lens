@@ -1,0 +1,38 @@
+name: Odds board
+
+on:
+  schedule:
+    - cron: "15 */6 * * *"   # 4 veces al día (hora UTC)
+  workflow_dispatch:          # permite ejecutarlo a mano con un botón
+
+permissions:
+  contents: write
+
+concurrency:
+  group: odds-board
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Descargar cuotas
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          SPORT_KEYS: ${{ vars.SPORT_KEYS || 'basketball_nba' }}
+          REGIONS: ${{ vars.REGIONS || 'eu' }}
+          MARKETS: ${{ vars.MARKETS || 'h2h,spreads,totals' }}
+          OUT_DIR: data/odds
+        run: python odds_board.py
+
+      - name: Guardar los datos
+        run: |
+          git config user.name "odds-bot"
+          git config user.email "odds-bot@users.noreply.github.com"
+          git add data/odds/
+          git diff --cached --quiet || (git commit -m "Actualizar cuotas" && git push)
