@@ -9,7 +9,7 @@ Also keeps a signal log (data/odds/signals_log.json): every price whose edge vs 
 >= MIN_EDGE is logged once, its closing probability is refreshed until kickoff, and finished games are settled
 with the scores endpoint (2 credits per league that has pending signals, at most once per SETTLE_HOURS).
 
-Env: ODDS_API_KEY (required)  MIN_EDGE=0.05  MAX_EDGE=0.20  SETTLE_HOURS=20  SPORT_KEYS=basketball_nba  REGIONS=eu  MARKETS=h2h,spreads,totals  OUT_DIR=data/odds
+Env: ODDS_API_KEY (required)  MIN_EDGE=0.03  MAX_EDGE=0.20  SETTLE_HOURS=20  SPORT_KEYS=basketball_nba  REGIONS=eu  MARKETS=h2h,spreads,totals  OUT_DIR=data/odds
 Information only. Not betting advice.
 """
 import json, os, sys, urllib.request, urllib.parse, urllib.error
@@ -21,7 +21,7 @@ KEYS = [k.strip() for k in os.environ.get("SPORT_KEYS", "basketball_nba").split(
 REGIONS = os.environ.get("REGIONS", "eu")
 MARKETS = os.environ.get("MARKETS", "h2h,spreads,totals")
 OUT = os.environ.get("OUT_DIR", "data/odds")
-MIN_EDGE = float(os.environ.get("MIN_EDGE", "0.05"))
+MIN_EDGE = float(os.environ.get("MIN_EDGE", "0.03"))
 MAX_EDGE = float(os.environ.get("MAX_EDGE", "0.20"))
 SETTLE_HOURS = float(os.environ.get("SETTLE_HOURS", "20"))
 STAMP = datetime.now(timezone.utc).isoformat()
