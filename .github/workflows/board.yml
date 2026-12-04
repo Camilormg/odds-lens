@@ -2,7 +2,7 @@ name: Odds board
 
 on:
   schedule:
-    - cron: "15 */6 * * *"   # 4 veces al día (hora UTC)
+    - cron: "15 */12 * * *"  # 2 veces al día (hora UTC)
   workflow_dispatch:          # permite ejecutarlo a mano con un botón
 
 permissions:
