@@ -12,7 +12,7 @@ Information only. Not betting advice.
 import csv, io, json, os, sys, urllib.request
 from datetime import datetime, timezone
 
-MIN_EDGE = float(os.environ.get("MIN_EDGE", "0.03"))
+MIN_EDGE = float(os.environ.get("BT_MIN_EDGE", "0.01"))  # lower than live: past best prices are rarely 3% above Pinnacle
 MAX_EDGE = float(os.environ.get("MAX_EDGE", "0.20"))
 OUT = os.environ.get("OUT_DIR", "data/odds")
 LEAGUES = {"E0": "Premier League", "SP1": "La Liga"}
@@ -48,17 +48,33 @@ def fetch(season, code):
         return []
 
 
-def signals(rows, season, league):
+def first(r, *cols):
+    for c in cols:
+        v = num(r.get(c))
+        if v:
+            return v
+    return None
+
+
+def signals(rows, season, league, diag):
     out = []
     for r in rows:
+        diag["rows"] += 1
         res = (r.get("FTR") or "").strip()
         if res not in ("H", "D", "A"):
             continue
         fair = devig(num(r.get("PSH")), num(r.get("PSD")), num(r.get("PSA")))
-        best = [num(r.get("MaxH")), num(r.get("MaxD")), num(r.get("MaxA"))]
+        if not fair:  # no Pinnacle column that season: fall back to the market average line
+            fair = devig(first(r, "AvgH", "BbAvH"), first(r, "AvgD", "BbAvD"), first(r, "AvgA", "BbAvA"))
+        else:
+            diag["ps"] += 1
+        best = [first(r, "MaxH", "BbMxH"), first(r, "MaxD", "BbMxD"), first(r, "MaxA", "BbMxA")]
+        if all(best):
+            diag["mx"] += 1
         if not fair or not all(best):
             continue
-        close = devig(num(r.get("PSCH")), num(r.get("PSCD")), num(r.get("PSCA")))
+        close = devig(num(r.get("PSCH")), num(r.get("PSCD")), num(r.get("PSCA"))) or devig(
+            first(r, "AvgCH"), first(r, "AvgCD"), first(r, "AvgCA"))
         for i, k in enumerate("HDA"):
             edge = fair[i] - 1 / best[i]
             if MIN_EDGE <= edge <= MAX_EDGE:
@@ -89,12 +105,13 @@ def cuts(rs):
 
 
 def main():
-    allr, seasons_ok = [], []
+    allr, seasons_ok, diags = [], [], {}
     for s in SEASONS:
         got = 0
+        diags[s] = {"rows": 0, "ps": 0, "mx": 0}
         for code, name in LEAGUES.items():
             rows = fetch(s, code)
-            sg = signals(rows, s, name)
+            sg = signals(rows, s, name, diags[s])
             allr += sg
             got += len(rows)
         if got:
@@ -105,7 +122,7 @@ def main():
     test_s = set(done[-TEST_SEASONS:])
     train = [r for r in allr if r["season"] in done and r["season"] not in test_s]
     test = [r for r in allr if r["season"] in test_s]
-    by_season = {s: agg([r for r in allr if r["season"] == s]) for s in seasons_ok}
+    by_season = {s: {**agg([r for r in allr if r["season"] == s]), **diags[s]} for s in seasons_ok}
     os.makedirs(OUT, exist_ok=True)
     payload = {"generated": NOW.isoformat(), "min_edge": MIN_EDGE, "max_edge": MAX_EDGE, "seasons": seasons_ok,
                "train_seasons": [s for s in done if s not in test_s], "test_seasons": sorted(test_s),
