@@ -273,7 +273,7 @@ def main():
     res = analyse(rows, seasons)
     os.makedirs(OUT, exist_ok=True)
     payload = {"generated": NOW.isoformat(), "seasons": seasons, "matches": len(ms), "tests": len(res),
-               "consistent": sum(r["consistent"] for r in res), "patterns": res[:60], "halftime": halftime(ms, seasons),
+               "consistent": sum(r["consistent"] for r in res), "patterns": res[:160], "halftime": halftime(ms, seasons),
                "trends": trends(ms, seasons), "labels": OUTCOMES}
     with open(os.path.join(OUT, "patterns.json"), "w") as f:
         json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
