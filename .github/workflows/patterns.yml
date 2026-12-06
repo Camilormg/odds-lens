@@ -1,0 +1,35 @@
+name: Patterns
+
+on:
+  schedule:
+    - cron: "10 6 2 * *"   # una vez al mes
+  workflow_dispatch:        # o a mano con un botón
+
+permissions:
+  contents: write
+
+concurrency:
+  group: odds-patterns
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Buscar patrones
+        env:
+          OUT_DIR: data/football
+          YEARS: ${{ vars.PATTERN_YEARS || '20' }}
+        run: python patterns_football.py
+
+      - name: Guardar los datos
+        run: |
+          git config user.name "odds-bot"
+          git config user.email "odds-bot@users.noreply.github.com"
+          git add data/football/
+          git diff --cached --quiet || (git commit -m "Actualizar patrones" && git pull --rebase && git push)
