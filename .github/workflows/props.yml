@@ -1,0 +1,50 @@
+name: Props NBA (señales y jugadores calientes)
+
+on:
+  schedule:
+    - cron: "0 13 * * *"     # cerrar señales de ayer (hora UTC)
+    - cron: "0 18 * * *"     # señales del día, cuando ya salieron las líneas (hora UTC)
+  workflow_dispatch:          # permite ejecutarlo a mano con un botón
+
+permissions:
+  contents: write
+
+concurrency:
+  group: props-scan
+
+jobs:
+  run:
+    # Apagado hasta que pongas la variable PROPS_ENABLED=true (gasta créditos de The Odds API).
+    if: github.event_name == 'workflow_dispatch' || vars.PROPS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Señales del día o cierre
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          BDL_API_KEY: ${{ secrets.BDL_API_KEY }}
+          PROPS_MARKETS: ${{ vars.PROPS_MARKETS || 'player_points' }}
+          PROPS_REGIONS: ${{ vars.PROPS_REGIONS || 'us' }}
+          PROPS_MAX_EVENTS: ${{ vars.PROPS_MAX_EVENTS || '8' }}
+          SEASON: ${{ vars.SEASON || '2025' }}
+          OUT_DIR: data/props
+        run: |
+          if [ "${{ github.event.schedule }}" = "0 13 * * *" ]; then
+            python props_scan.py settle
+          else
+            python props_scan.py settle
+            python props_scan.py run
+          fi
+          python props_scan.py report
+
+      - name: Guardar los datos
+        run: |
+          git config user.name "odds-bot"
+          git config user.email "odds-bot@users.noreply.github.com"
+          git add data/props/
+          git diff --cached --quiet || (git commit -m "Actualizar señales de props" && git push)
