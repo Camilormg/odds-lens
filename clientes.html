@@ -219,11 +219,11 @@ Promise.all([get("data/odds/signals_log.json"),get("data/signals.json")]).then((
  render()});
 const MK={pts:"puntos",reb:"rebotes",ast:"asistencias",pra:"pts+reb+ast",tpm:"triples",threes:"triples",stl:"robos",blk:"tapones"};
 const dec=o=>{o=+o;return o>=100?1+o/100:o<=-100?1+100/-o:o};
-get("data/props/senales.json").then(d=>{if(!d)return;const H=(d.calientes||[]).filter(x=>/caliente/i.test(x.estado||"")),S=(d.senales||[]).slice().sort((a,b)=>b.puntaje-a.puntaje);
+get("data/props/signals.json").then(d=>d||get("data/props/senales.json")).then(d=>{if(!d)return;const H=(d.calientes||[]).filter(x=>/caliente/i.test(x.estado||"")),S=(d.senales||[]).slice().sort((a,b)=>b.puntaje-a.puntaje);
  if(!H.length&&!S.length)return;$("#props").hidden=false;
  $("#hot").innerHTML=H.length?`<div class="hot">${H.map(x=>`<div class="hp"><b>🔥 ${esc(x.jugador)}</b><span>${(+x.media_l5).toFixed(1)} en sus últimos 5 (media ${(+x.media_temporada).toFixed(1)})</span></div>`).join("")}</div>`:"";
  $("#pp").innerHTML=S.slice(0,6).map(x=>{const o=dec(x.cuota),n=x.puntaje>=75?3:x.puntaje>=60?2:1;
-  return `<article class="card"><p class="mt">${esc(x.jugador)}</p><div class="pick"><div><small>Pick</small><b>${x.lado==="UNDER"?"Menos de":"Más de"} ${esc(x.linea)} ${esc(MK[x.mercado]||x.mercado)}</b></div><div class="od"><small>Cuota</small><b>${o.toFixed(2)}</b><small>en ${esc(x.casa)}</small></div></div>
+  return `<article class="card"><p class="mt">${esc(x.jugador)}</p><div class="pick"><div><small>Pick</small><b>${x.lado==="UNDER"?"Menos de":"Más de"} ${esc(x.linea)} ${esc(x.mercado_nombre||MK[x.mercado]||x.mercado)}</b></div><div class="od"><small>Cuota</small><b>${o.toFixed(2)}</b><small>en ${esc(x.casa)}</small></div></div>
   <div class="lv"><span class="lvl"><span class="bars" aria-hidden="true">${[1,2,3].map(k=>`<i class="${k<=n?"on":""}"></i>`).join("")}</span>Puntaje ${Math.round(x.puntaje)}/100</span><span class="cnt">Cumplió ${esc(x.hit_l10)} en los últimos 10</span></div>
   ${(x.razones||[]).length?`<ul class="rz">${x.razones.map(z=>`<li>${esc(z)}</li>`).join("")}</ul>`:""}</article>`}).join("")});
 setInterval(()=>{if(ALL.length)renderPicks()},6e4);
