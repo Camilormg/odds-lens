@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mapache Fino · Picks del día</title>
+<meta name="description" content="Picks deportivos con valor, explicados de forma sencilla.">
+<meta name="theme-color" content="#0B1320">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦝</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F6F8;--sf:#fff;--ink:#0E1726;--mut:#5B6776;--ln:#E1E5EA;--ac:#0F766E;--acbg:#E3F3F1;--ng:#B42318;--ngbg:#FBE9E7;--gd:#B7791F;--gdbg:#FDF3E1;--hd:#0B1320;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0C121A;--sf:#141C26;--ink:#E8EDF2;--mut:#8D9AA9;--ln:#243040;--ac:#3DC7B6;--acbg:#10302D;--ng:#F28B7D;--ngbg:#3A1A17;--gd:#F2C14E;--gdbg:#3A2E12;--hd:#070C13;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums;padding-bottom:env(safe-area-inset-bottom,0)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{background:var(--hd);color:#E8EDF2;padding:calc(env(safe-area-inset-top,0) + 18px) 0 22px}
+.br{display:flex;align-items:center;gap:12px}
+.lo{width:44px;height:44px;border-radius:12px;background:#0F766E;display:grid;place-items:center;font-size:26px}
+.br h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.br p{margin:0;font-size:14px;color:#9AA7B5}
+.st{margin-top:14px;font-size:13px;color:#9AA7B5;display:flex;gap:8px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:#3DC7B6;box-shadow:0 0 0 3px rgba(61,199,182,.25)}
+.dot.old{background:#F2C14E;box-shadow:0 0 0 3px rgba(242,193,78,.25)}
+main{padding:18px 0 40px}
+h2{font-size:19px;margin:26px 0 4px;letter-spacing:-.01em}
+h2:first-child{margin-top:4px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--ln);background:var(--sf);border-radius:99px;padding:7px 14px;white-space:nowrap;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:500}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut);margin-bottom:6px}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.mt{font-size:17px;font-weight:700;margin:0 0 12px;line-height:1.3}
+.mt span{font-weight:400;color:var(--mut)}
+.pick{background:var(--acbg);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pick small{display:block;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.pick b{font-size:18px;color:var(--ac);line-height:1.25}
+.od{text-align:right;flex-shrink:0}
+.od b{font-size:26px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.od small{text-transform:none;letter-spacing:0}
+.lv{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.bars{display:inline-flex;gap:3px;vertical-align:middle;margin-right:6px}
+.bars i{width:16px;height:8px;border-radius:2px;background:var(--ln)}
+.bars i.on{background:var(--gd)}
+.lvl{font-size:14px;font-weight:500}
+.cnt{font-size:13px;color:var(--mut)}
+.why{margin-top:10px;font-size:14px;color:var(--mut)}
+.why b{color:var(--ink);font-weight:500}
+.act{display:flex;gap:8px;margin-top:12px}
+.btn{flex:1;border:1px solid var(--ln);background:transparent;border-radius:10px;padding:10px;font-size:14px;font-weight:500}
+.btn.pr{background:var(--ac);border-color:var(--ac);color:#fff}
+.empty{text-align:center;padding:28px 16px;color:var(--mut)}
+.empty div{font-size:36px}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.k{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px;text-align:center}
+.k b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.k span{font-size:12px;color:var(--mut)}
+.pos{color:var(--ac)}.neg{color:var(--ng)}
+.note{font-size:13px;background:var(--gdbg);color:var(--ink);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.res{list-style:none;margin:0;padding:0}
+.res li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)}
+.res li:last-child{border:0}
+.ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;flex-shrink:0;font-size:15px}
+.ic.W{background:var(--acbg);color:var(--ac)}.ic.L{background:var(--ngbg);color:var(--ng)}.ic.P{background:var(--bg);color:var(--mut)}
+.rt{flex:1;min-width:0}
+.rt b{display:block;font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt span{font-size:13px;color:var(--mut)}
+.ru{font-weight:700;font-size:15px}
+.steps{display:grid;gap:10px;counter-reset:s}
+.step{display:flex;gap:12px;align-items:flex-start}
+.step::before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--acbg);color:var(--ac);font-weight:800;display:grid;place-items:center;flex-shrink:0;font-size:14px}
+.step p{margin:3px 0 0;font-size:15px}
+details{border-bottom:1px solid var(--ln);padding:12px 0}
+details:last-child{border:0}
+summary{font-weight:500;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--mut);font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:8px 0 0;color:var(--mut);font-size:15px}
+footer{font-size:13px;color:var(--mut);padding:20px 0 30px;border-top:1px solid var(--ln);margin-top:10px}
+footer b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0));transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;transition:transform .25s;z-index:9}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.more{width:100%;margin-top:4px}
+.hot{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.hot::-webkit-scrollbar{display:none}
+.hp{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;min-width:150px;flex-shrink:0}
+.hp b{display:block;font-size:15px}.hp span{font-size:13px;color:var(--mut)}
+.rz{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--mut)}
+.rz li{margin:2px 0}
+@media (min-width:640px){.mt{font-size:18px}.kp{gap:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="br"><div class="lo" aria-hidden="true">🦝</div><div><h1>Mapache Fino</h1><p>Picks con valor, explicados fácil</p></div></div>
+ <div class="st"><span class="dot" id="dot"></span><span id="upd">Cargando…</span></div>
+</div></header>
+
+<main class="wrap">
+ <h2>Picks disponibles</h2>
+ <p class="sub">Apuestas donde la cuota paga más de lo que debería. Ordenadas por fecha.</p>
+ <div class="chips" id="chips" role="group" aria-label="Filtrar por deporte"></div>
+ <div id="picks"></div>
+
+ <section id="props" hidden>
+  <h2>Props de jugadores 🏀</h2>
+  <p class="sub">Puntos, rebotes y asistencias donde la línea parece desfasada.</p>
+  <div id="hot"></div>
+  <div id="pp"></div>
+ </section>
+
+ <h2>Nuestros resultados</h2>
+ <p class="sub">Todo lo que publicamos queda registrado, gane o pierda.</p>
+ <div id="stats"></div>
+ <div class="card" style="padding:4px 16px"><ul class="res" id="hist"></ul></div>
+ <div id="morebox"></div>
+
+ <h2>¿Cómo funciona?</h2>
+ <div class="card"><div class="steps">
+  <div class="step"><p><b>Comparamos decenas de casas de apuestas</b> varias veces al día para cada partido.</p></div>
+  <div class="step"><p><b>Calculamos la probabilidad real</b> de cada resultado usando las casas más precisas del mercado, sin su comisión.</p></div>
+  <div class="step"><p><b>Te avisamos solo cuando una casa paga de más.</b> Eso es un pick con valor: a la larga, es donde está la ventaja.</p></div>
+ </div></div>
+
+ <h2>Preguntas frecuentes</h2>
+ <div class="card" style="padding:4px 16px">
+  <details><summary>¿Qué es la cuota?</summary><p>Es lo que te pagan por cada peso apostado. Con cuota 2.50, si apuestas 10 y aciertas, recibes 25 (15 de ganancia).</p></details>
+  <details><summary>¿Qué significa el nivel de valor?</summary><p>Mide cuánto paga de más la casa frente a la probabilidad real. Más barras = más ventaja. No significa que sea más seguro que gane: un pick con cuota alta puede tener mucho valor y aun así perder la mayoría de las veces.</p></details>
+  <details><summary>¿Cuánto debería apostar?</summary><p>Te sugerimos un porcentaje pequeño de tu banca (el dinero que separas solo para apostar), nunca más del 2% por pick. Así una mala racha no te saca del juego.</p></details>
+  <details><summary>¿Por qué a veces pierden varios seguidos?</summary><p>Es normal. El valor se nota después de cientos de apuestas, no en unas pocas. Por eso mostramos todo el historial, incluidos los fallos.</p></details>
+  <details><summary>¿Cada cuánto se actualiza?</summary><p>Varias veces al día. Las cuotas cambian rápido: si la cuota que ves en tu casa ya es más baja que la publicada, el pick puede haber perdido su valor.</p></details>
+ </div>
+
+ <footer>
+  <p><b>Solo mayores de 18 años.</b> Esta página es informativa: no es asesoría financiera ni garantiza resultados. Apostar implica riesgo de perder dinero y puede causar adicción. Juega con responsabilidad y solo con dinero que puedas perder. Las normas varían según tu país.</p>
+ </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const h=location.hostname,repo=location.pathname.split("/").filter(Boolean)[0];
+const url=p=>(h.endsWith(".github.io")&&repo?`https://raw.githubusercontent.com/${h.split(".")[0]}/${repo}/main/`:"")+p+"?t="+Date.now();
+const get=p=>fetch(url(p)).then(r=>r.ok?r.json():null).catch(()=>null);
+
+const SPORT=k=>/soccer/.test(k)?"Fútbol":/basketball/.test(k)?"Baloncesto":/americanfootball/.test(k)?"Fútbol americano":/baseball/.test(k)?"Béisbol":/icehockey/.test(k)?"Hockey":/tennis/.test(k)?"Tenis":"Otros";
+const LG_SPORT={NBA:"basketball",EPL:"soccer",NFL:"americanfootball",MLB:"baseball",NHL:"icehockey"};
+const EMO={"Fútbol":"⚽","Baloncesto":"🏀","Fútbol americano":"🏈","Béisbol":"⚾","Hockey":"🏒","Tenis":"🎾","Otros":"🎯"};
+const fdt=ms=>{const d=new Date(ms),n=new Date(),tm=new Date(n);tm.setDate(n.getDate()+1);
+ const hr=new Intl.DateTimeFormat("es",{hour:"numeric",minute:"2-digit"}).format(d);
+ if(d.toDateString()===n.toDateString())return "Hoy · "+hr;
+ if(d.toDateString()===tm.toDateString())return "Mañana · "+hr;
+ return new Intl.DateTimeFormat("es",{weekday:"short",day:"numeric",month:"short"}).format(d)+" · "+hr};
+const fdate=ms=>new Intl.DateTimeFormat("es",{day:"numeric",month:"short"}).format(ms);
+const until=ms=>{let m=Math.round((ms-Date.now())/6e4);if(m<60)return "Empieza en "+m+" min";const hh=Math.floor(m/60);if(hh<24)return "Empieza en "+hh+" h "+(m%60)+" min";const d=Math.floor(hh/24);return "Empieza en "+d+(d===1?" día":" días")+(hh%24?" "+(hh%24)+" h":"")};
+const ago=ms=>{const m=Math.round((Date.now()-ms)/6e4);if(m<60)return "hace "+m+" min";const hh=Math.round(m/60);if(hh<48)return "hace "+hh+" h";return "hace "+Math.round(hh/24)+" días"};
+
+function level(e){return e>=.08?[3,"Valor excelente"]:e>=.05?[2,"Muy buen valor"]:[1,"Buen valor"]}
+function stake(p,o){return Math.min(.02,.25*Math.max(0,(p*o-1)/(o-1)))}
+function pickTxt(r){return r.sel==="Draw"?"Empate":r.sel+" gana"}
+
+let ALL=[],F="Todos",SHOW=10;
+function norm(r){const id=r.eid||r.event_id||"",key=r.key||LG_SPORT[r.league]||"";
+ const res=r.result==="W"||r.result==="L"?r.result:r.result?"V":null;
+ return{id:id+"|"+r.selection,league:r.league||"",sport:SPORT(key),home:r.home,away:r.away,sel:r.selection,book:r.book,odds:+r.odds,p:+r.fair_p,edge:+r.edge,ko:Date.parse(r.commence)||0,iss:Date.parse(r.issued)||0,res}}
+
+function chips(){const open=ALL.filter(r=>!r.res&&r.ko>Date.now()),s=["Todos",...new Set(open.map(r=>r.sport))];
+ if(s.length<3){$("#chips").innerHTML="";return}
+ $("#chips").innerHTML=s.map(x=>`<button class="chip" data-s="${esc(x)}" aria-pressed="${x===F}">${x==="Todos"?"Todos":EMO[x]+" "+esc(x)}</button>`).join("")}
+
+function card(r,i){const [n,lab]=level(r.edge),st=stake(r.p,r.odds);
+ return `<article class="card">
+ <div class="top"><span class="lg">${EMO[r.sport]} ${esc(r.league)}</span><span>${fdt(r.ko)}</span></div>
+ <p class="mt">${esc(r.home)} <span>vs</span> ${esc(r.away)}</p>
+ <div class="pick"><div><small>Pick</small><b>${esc(pickTxt(r))}</b></div><div class="od"><small>Cuota</small><b>${r.odds.toFixed(2)}</b><small>en ${esc(r.book)}</small></div></div>
+ <div class="lv"><span class="lvl"><span class="bars" aria-hidden="true">${[1,2,3].map(k=>`<i class="${k<=n?"on":""}"></i>`).join("")}</span>${lab}</span><span class="cnt">${until(r.ko)}</span></div>
+ <p class="why">Creemos que tiene un <b>${Math.round(r.p*100)}%</b> de probabilidad, pero la cuota paga como si fuera ${Math.round(100/r.odds)}%. Apuesta sugerida: <b>${(st*100).toFixed(1)}% de tu banca</b>.</p>
+ <div class="act"><button class="btn pr" data-share="${i}">Compartir</button><button class="btn" data-copy="${i}">Copiar pick</button></div>
+ </article>`}
+
+let OPEN=[];
+function renderPicks(){OPEN=ALL.filter(r=>!r.res&&r.ko>Date.now()&&(F==="Todos"||r.sport===F)).sort((a,b)=>a.ko-b.ko);
+ $("#picks").innerHTML=OPEN.length?OPEN.map(card).join(""):`<div class="card empty"><div>🦝</div><p><b>No hay picks abiertos en este momento.</b><br>Solo publicamos cuando encontramos valor real. Vuelve más tarde: revisamos varias veces al día.</p></div>`}
+
+function renderHist(){const s=ALL.filter(r=>r.res==="W"||r.res==="L"),w=s.filter(r=>r.res==="W").length,u=s.reduce((q,r)=>q+(r.res==="W"?r.odds-1:-1),0);
+ const pend=ALL.filter(r=>!r.res&&r.ko<=Date.now()).length;
+ $("#stats").innerHTML=(s.length?`<div class="kp"><div class="k"><b>${w}–${s.length-w}</b><span>Ganados–perdidos</span></div><div class="k"><b class="${u>=0?"pos":"neg"}">${u>=0?"+":""}${u.toFixed(1)}</b><span>Unidades</span></div><div class="k"><b>${Math.round(w/s.length*100)}%</b><span>Acierto</span></div></div>`:"")
+  +(s.length<100?`<div class="note">📊 Llevamos ${s.length} pick${s.length===1?"":"s"} terminado${s.length===1?"":"s"}${pend?` y ${pend} esperando resultado`:""}. Con menos de 100 los números todavía dependen mucho de la suerte; los mostramos igual por transparencia.</div>`:"");
+ const H=ALL.filter(r=>r.res||r.ko<=Date.now()).sort((a,b)=>b.ko-a.ko);
+ $("#hist").innerHTML=H.length?H.slice(0,SHOW).map(r=>{const k=r.res==="W"||r.res==="L"?r.res:"P",uu=k==="W"?r.odds-1:k==="L"?-1:0;
+  return `<li><span class="ic ${k}" aria-label="${k==="W"?"Ganado":k==="L"?"Perdido":"Pendiente"}">${k==="W"?"✓":k==="L"?"✕":"…"}</span><div class="rt"><b>${esc(pickTxt(r))} @ ${r.odds.toFixed(2)}</b><span>${esc(r.home)} vs ${esc(r.away)} · ${fdate(r.ko)}</span></div><span class="ru ${uu>0?"pos":uu<0?"neg":""}">${k==="P"?(r.res==="V"?"Nulo":"En juego"):(uu>0?"+":"")+uu.toFixed(2)}</span></li>`}).join(""):`<li><div class="rt"><span>Aún no hay picks terminados.</span></div></li>`;
+ $("#morebox").innerHTML=H.length>SHOW?`<button class="btn more" id="more">Ver más resultados</button>`:""}
+
+function render(){chips();renderPicks();renderHist()}
+
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove("on"),2200)}
+function shareText(r){return `🦝 Pick Mapache Fino\n${EMO[r.sport]} ${r.home} vs ${r.away} (${fdt(r.ko)})\n👉 ${pickTxt(r)} @ ${r.odds.toFixed(2)} en ${r.book}\n${level(r.edge)[1]}\n\n+18 · Juega con responsabilidad`}
+async function copy(s){try{await navigator.clipboard.writeText(s);toast("Pick copiado ✓")}catch(e){toast("No se pudo copiar")}}
+
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.s){F=b.dataset.s;render()}
+ else if(b.dataset.copy)copy(shareText(OPEN[+b.dataset.copy]));
+ else if(b.dataset.share){const s=shareText(OPEN[+b.dataset.share]);if(navigator.share)navigator.share({text:s+"\n"+location.href}).catch(()=>{});else copy(s)}
+ else if(b.id==="more"){SHOW+=15;renderHist()}});
+
+Promise.all([get("data/odds/signals_log.json"),get("data/signals.json")]).then(([a,b])=>{
+ const m=new Map();[...((b&&b.rows)||[]),...((a&&a.rows)||[])].map(norm).filter(r=>r.odds>1&&r.p>0).forEach(r=>m.set(r.id,r));
+ ALL=[...m.values()];
+ const g=Math.max(Date.parse(a&&a.generated)||0,Date.parse(b&&b.generated)||0);
+ if(g){$("#upd").textContent="Actualizado "+ago(g);if(Date.now()-g>18*36e5)$("#dot").classList.add("old")}
+ else{$("#upd").textContent="Sin datos todavía";$("#dot").classList.add("old")}
+ render()});
+const MK={pts:"puntos",reb:"rebotes",ast:"asistencias",pra:"pts+reb+ast",tpm:"triples",threes:"triples",stl:"robos",blk:"tapones"};
+const dec=o=>{o=+o;return o>=100?1+o/100:o<=-100?1+100/-o:o};
+get("data/props/signals.json").then(d=>d||get("data/props/senales.json")).then(d=>{if(!d)return;const H=(d.calientes||[]).filter(x=>/caliente/i.test(x.estado||"")),S=(d.senales||[]).slice().sort((a,b)=>b.puntaje-a.puntaje);
+ if(!H.length&&!S.length)return;$("#props").hidden=false;
+ $("#hot").innerHTML=H.length?`<div class="hot">${H.map(x=>`<div class="hp"><b>🔥 ${esc(x.jugador)}</b><span>${(+x.media_l5).toFixed(1)} en sus últimos 5 (media ${(+x.media_temporada).toFixed(1)})</span></div>`).join("")}</div>`:"";
+ $("#pp").innerHTML=S.slice(0,6).map(x=>{const o=dec(x.cuota),n=x.puntaje>=75?3:x.puntaje>=60?2:1;
+  return `<article class="card"><p class="mt">${esc(x.jugador)}</p><div class="pick"><div><small>Pick</small><b>${x.lado==="UNDER"?"Menos de":"Más de"} ${esc(x.linea)} ${esc(x.mercado_nombre||MK[x.mercado]||x.mercado)}</b></div><div class="od"><small>Cuota</small><b>${o.toFixed(2)}</b><small>en ${esc(x.casa)}</small></div></div>
+  <div class="lv"><span class="lvl"><span class="bars" aria-hidden="true">${[1,2,3].map(k=>`<i class="${k<=n?"on":""}"></i>`).join("")}</span>Puntaje ${Math.round(x.puntaje)}/100</span><span class="cnt">Cumplió ${esc(x.hit_l10)} en los últimos 10</span></div>
+  ${(x.razones||[]).length?`<ul class="rz">${x.razones.map(z=>`<li>${esc(z)}</li>`).join("")}</ul>`:""}</article>`}).join("")});
+setInterval(()=>{if(ALL.length)renderPicks()},6e4);
+</script>
+</body>
+</html>
